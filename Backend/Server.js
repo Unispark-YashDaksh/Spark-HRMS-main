@@ -4,7 +4,7 @@ const mysql = require("mysql2");
 const cors = require("cors");
 const multer = require("multer");
 const path = require("path");
-const { error } = require("console");
+const { error, timeStamp } = require("console");
 const pool = require("./config/db");
 
 const departmentRoutes= require("./routes/department.routes");
@@ -118,6 +118,14 @@ const employeePhotoStorage = multer({
 
 app.get("/health",(req ,res)=>{
   console.log("Health Checked...Backend Run Properly");
+
+  return res.status(200).json({
+    success: true,
+    status: "UP",
+    message: "Spark HRMS Backend running properly",
+    timeStamp: new Date().toISOString(),
+
+  })
 })
 
 const employeePhotoUpload = multer({
