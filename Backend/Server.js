@@ -17,11 +17,13 @@ const addNewEmployeeRoutes= require("./routes/addNewEmployee.routes");
 const attendanceCheckRoutes= require("./routes/attendanceCheck.routes");
 const punchInRoutes= require("./routes/punchIn.routes");
 const punchOutRoutes= require("./routes/punchOut.routes");
-const userAuthRoutes= require("./routes/auth/employeeAuth.routes");
+const adminAuthRoutes= require("./routes/adminAuth/adminAuth.routes");
 const leaveRoutes= require("./routes/leave.routes");
 const wfhRoutes= require("./routes/wfh.routes");
 const managerRoutes= require("./routes/manager.routes");
-const officeLocationRoutes= require("./routes/officeLocation.routes")
+const officeLocationRoutes= require("./routes/officeLocation.routes");
+const employeeAuthRoutes= require("./routes/auth/employeeAuth.routes");
+
 
 const {storage}= require("./config/cloudinaryConfig");
 const upload= multer({storage});
@@ -33,7 +35,7 @@ const port = 7000;
 
 app.use(
   cors({
-    origin: "*",
+    origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(","): "*",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization", "employee-id"],
   }),
@@ -51,11 +53,12 @@ app.use("/", addNewEmployeeRoutes);
 app.use("/", attendanceCheckRoutes);
 app.use("/", punchInRoutes);
 app.use("/", punchOutRoutes);
-app.use("/", userAuthRoutes);
+app.use("/", adminAuthRoutes)
 app.use("/", leaveRoutes);
 app.use("/", wfhRoutes);
 app.use("/", managerRoutes);
 app.use("/", officeLocationRoutes);
+app.use("/", employeeAuthRoutes)
 
 // Serve uploaded selfies as static files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
@@ -66,7 +69,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 //   host: process.env.DB_HOST || 'localhost',
 //   port: Number(process.env.DB_PORT) || 3306,
 //   user: process.env.DB_USER || "root",
-//   password: process.env.DB_PASSWORD || "Unispark@2022",
+//   password: process.env.DB_PASSWORD || "",
 //   database: process.env.DATABASE || process.env.DB_NAME || "attendease_database",
 //   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined,
 //   waitForConnections: true,
@@ -158,15 +161,6 @@ module.exports={
 //   });
 // });
 
-
-//---------- Fetch Users API---------------------------------------------------
-
-app.get("/fetch-user",async(req, res)=>{
-  const employeeId= req.body.employee_id;
-
-  const [rows]= promisePool.query(`SELECT * FROM users`);
-  
-})
 
 // app.get("/fetch-departments", (req, res) => {
 //   const status = req.query.status;
