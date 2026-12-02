@@ -37,7 +37,9 @@ export default function AdminProfile() {
     try {
       setLoading(true);
       setError("");
-      const response = await axios.get(`${apiUrl}/admin/profile`);
+      const response = await axios.get(`${apiUrl}/adminProfile`,{
+        headers: {Authorization: `Bearer ${localStorage.getItem("adminToken")}`},
+      });
       const data = response.data.profile || response.data;
       setProfile(data);
       setOriginalProfile(data);
@@ -56,7 +58,7 @@ export default function AdminProfile() {
         setProfile(defaults);
         setOriginalProfile(defaults);
       } else {
-        setError(err.response?.data?.error || "Failed to load profile");
+        setError(err.response?.data?.message || "Failed to load profile");
       }
     } finally {
       setLoading(false);
@@ -76,18 +78,21 @@ export default function AdminProfile() {
   // Save profile
   const handleSave = async (e) => {
     e.preventDefault();
-    try {
-      setSaving(true);
-      setError("");
-      setSuccess("");
-      await axios.put(`${apiUrl}/admin/profile`, profile);
-      setSuccess("Profile updated successfully");
-      setOriginalProfile(profile);
-    } catch (err) {
-      setError(err.response?.data?.error || "Failed to save profile");
-    } finally {
-      setSaving(false);
-    }
+    // try {
+    //   setSaving(true);
+    //   setError("");
+    //   setSuccess("");
+    //   await axios.put(`${apiUrl}/adminProfile`, profile);
+    //   setSuccess("Profile updated successfully");
+    //   setOriginalProfile(profile);
+    // } catch (err) {
+    //   setError(err.response?.data?.error || "Failed to save profile");
+    // } finally {
+    //   setSaving(false);
+    // }
+
+    setError("Profile update is not enabled yet");
+    setSuccess("")
   };
 
   // Cancel / reset
@@ -181,7 +186,7 @@ export default function AdminProfile() {
               value={profile.role}
               onChange={handleChange}
             >
-              <option value="Super Admin">Super Admin</option>
+              <option value="Owner">Owner</option>
               <option value="Admin">Admin</option>
               <option value="HR Manager">HR Manager</option>
               <option value="Manager">Manager</option>
