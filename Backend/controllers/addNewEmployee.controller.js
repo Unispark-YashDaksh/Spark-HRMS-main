@@ -2,7 +2,6 @@ const pool= require("../config/db");
 
 async function addNewEmployee(req, res) {
     try{
-        console.log(req.body);
         console.log(req.file);//this will show cloudinaryuploads details
 
         const employeeForm = req.body;
@@ -140,6 +139,40 @@ async function updateEmployeeById(req, res) {
         const employeeIFSCCode = req.body.employee_bank_ifsc_code;
         const employeeUANNo = req.body.employee_uan_no;
         const photoUrl = req.file? req.file.path: req.body.photo_url || null;
+
+
+        // this fields check form fields
+        const requiredFields={
+            employee_code: "Employee Code",
+            employee_name: "Employee Name",
+            gender: "Gender",
+            designation_id: "Designation",
+            department_id: "Deparment",
+            shift_id: "Shift",
+            branch_id: "Branch",
+            role_id:"Role",
+            employee_mobile_no: "Employee Mobile No",
+            employee_email_id: "Email ID",
+            employee_joining_date: "Joining Date",
+        }
+
+
+        console.log("Required Fields:", requiredFields);
+
+        for(const field in requiredFields){
+            const value= req.body[field];
+            console.log("Checking", field, "Value", value)
+
+            if(!value || String(value).trim()=== ""){
+                console.log("Missing Field:", field);
+                return res.status(400).json({
+                    success: false,
+                    field: field,
+                    message: `${requiredFields[field]} is required`
+                })
+            }
+        }
+
 
         const sql = `
             UPDATE employee_master
