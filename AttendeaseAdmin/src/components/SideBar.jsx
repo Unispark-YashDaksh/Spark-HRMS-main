@@ -58,6 +58,12 @@ function SideBar() {
           <span>Masters</span>
         </NavLink>
 
+        { localStorage.getItem("adminRole")=== "OWNER" && (
+        <NavLink to="/adminManagement" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
+          <MdPerson size={22} />
+          <span>Admins</span>
+        </NavLink>)}
+
         <div className="sidebar-bottom">
           <NavLink to="/profile" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
             <MdPerson size={22} />
