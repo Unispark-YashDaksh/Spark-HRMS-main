@@ -1,8 +1,7 @@
 const pool= require("../../config/db");
 
-async function register(req, res) {
+async function employeeRegister(req, res) {
 try {
-    console.log(req.body);
     const { employeeCode, email, password } = req.body;
 
     if (!employeeCode || !email || !password) {
@@ -56,8 +55,8 @@ try {
   }
 }
 
-async function login(req, res) {
-  const employeeId = req.headers["employee-id"];
+async function employeeLogin(req, res) {
+  // const employeeId = req.headers["employee-id"];
   try {
     const { email, password } = req.body;
 
@@ -69,9 +68,6 @@ async function login(req, res) {
       });
     }
 
-    console.log("Email:", email);
-    console.log("Password:", password);
-
     const [rows] = await pool.query(
       `SELECT * FROM users
        WHERE employee_email = ?
@@ -79,7 +75,7 @@ async function login(req, res) {
       [email, password],
     );
 
-    console.log("DB Result:", rows);
+    // console.log("DB Result:", rows);
 
     if (rows.length === 0) {
       return res.status(401).json({
@@ -157,7 +153,7 @@ WHERE employee_master.id = ?;`,
 }
 
 module.exports={
-    register,
-    login,
+    employeeRegister,
+    employeeLogin,
     getEmployeeProfile
 }
