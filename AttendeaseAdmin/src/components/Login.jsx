@@ -1,9 +1,36 @@
 import { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import "../css/Login.css";
+
+const apiUrl= import.meta.env.VITE_API;
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+
+  const handleLogin = async () => {
+  setLoading(true);
+  setError("");
+  try {
+    const { data } = await axios.post(`${apiUrl}/adminLogin`, {
+      email,
+      password,
+    });
+    if (!data.success) throw new Error(data.message);
+    localStorage.setItem("adminToken", data.token);
+    localStorage.setItem("adminRole", data.role);
+    navigate("/dashboard");
+  } catch (e) {
+    setError(e.response?.data?.message || e.message);
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="login-page">
@@ -43,8 +70,10 @@ export default function Login() {
             </label>
             <a href="#!" className="login-forgot">Forgot Password?</a>
           </div>
-
-          <button type="button" className="login-btn">Sign In</button>
+          {error && <p style={{ color: "red", fontSize: 13 }}>{error}</p>}
+         <button type="button" className="login-btn" onClick={handleLogin} disabled={loading}>
+          {loading ? "Signing in..." : "Sign In"}
+        </button>
         </div>
 
         <p className="login-footer">
