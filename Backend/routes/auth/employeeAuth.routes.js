@@ -1,10 +1,10 @@
 const express= require('express');
 const router= express.Router();
 
-const {register, login, getEmployeeProfile}= require("../../controllers/auth/employeeAuth.controller");
+const {employeeRegister, employeeLogin, getEmployeeProfile}= require("../../controllers/auth/employeeAuth.controller");
 
-router.post("/register", register);
-router.post("/login", login);
+router.post("/employeeRegister", employeeRegister);
+router.post("/employeeLogin", employeeLogin);
 router.get("/employeeProfile/:employeeId", getEmployeeProfile)
 
-module.exports=router
+module.exports=router;
