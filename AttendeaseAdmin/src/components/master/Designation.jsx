@@ -8,7 +8,7 @@ const apiUrl= import.meta.env.VITE_API;
 const Fetch_API_URL = `${apiUrl}/getDesignation`;
 const Post_API_URL = `${apiUrl}/addDesignation`;
 const PUT_API_URL = `${apiUrl}/updateDesignation`; // added this
-const Fetch_Dept_ID = `${apiUrl}/designationStatus`;
+const Fetch_Dept_ID = `${apiUrl}/fetchDepartments`;
 
 const roleIcons = [
   "engineering",
