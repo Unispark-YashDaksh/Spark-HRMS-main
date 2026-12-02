@@ -35,7 +35,14 @@ import MasterManagement from './components/MasterManagement'
 import DailyAttendance from './components/DailyAttendance'
 import AttendanceReport from './components/AttendanceReport'
 import AdminProfile from './components/AdminProfile'
-import Login from './components/Login'
+import Login from './components/Login';
+import AdminManagement from './components/AdminManagement';
+import Logout from './components/Logout';
+
+function ProtectedRoute({children}){
+  return localStorage.getItem("adminToken")? children : <Navigate to= "/login" replace/>
+}
+
 
 const router = createBrowserRouter([
   {
@@ -43,13 +50,19 @@ const router = createBrowserRouter([
     element: <Login />,
     errorElement: <ErrorBoundary />,
   },
+    {
+    path: 'logout',
+    element: <Logout />,
+    errorElement: <ErrorBoundary />,
+  },
   {
-    element: <Layout />,
+    element:  <ProtectedRoute><Layout /></ProtectedRoute>,
     errorElement: <ErrorBoundary />,
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: 'dashboard', element: <Dashboard /> },
       { path: 'LeaveManag', element: <LeaveManagement /> },
+      {path: "adminManagement", element: <AdminManagement/> },
       { path: 'holidays', element: <HolidaysManagement /> },
       { path: 'masterMmangement', element: <MasterManagement /> },
       { path: 'Employees', element: <Employees /> },
